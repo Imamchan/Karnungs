@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karnung - Kartu Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Floating decorations -->
+  <div class="floating-decor" id="floatingDecor"></div>
+
+  <!-- ============ SLIDE 1: OPENING ============ -->
+  <div class="slide active" id="slide1">
+    <div class="slide-content opening-slide">
+      <div class="qr-frame">
+        <div class="qr-inner">
+          <div class="qr-pattern">
+            <div class="qr-corner tl"></div>
+            <div class="qr-corner tr"></div>
+            <div class="qr-corner bl"></div>
+            <div class="qr-dots" id="qrDots"></div>
+          </div>
+        </div>
+        <div class="scan-line"></div>
+      </div>
+      <h1 class="opening-title">✨ Terima Kasih ✨</h1>
+      <p class="opening-subtitle">Kamu sudah scan kartu ini!</p>
+      <p class="opening-desc">Siap-siap ya, ada sesuatu yang spesial menunggumu 💜</p>
+      <button class="btn-next" onclick="nextSlide(2)">
+        <span>Mulai</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div class="sparkle-container" id="sparkle1"></div>
+    </div>
+  </div>
+
+  <!-- ============ SLIDE 2: CONTENT ============ -->
+  <div class="slide" id="slide2">
+    <div class="slide-content content-slide">
+      <div class="content-header">
+        <div class="decorative-line"></div>
+        <h1 class="content-title">Capek Jadi Kuat</h1>
+        <div class="decorative-line"></div>
+      </div>
+
+      <div class="content-card" id="contentCard">
+        <div class="quote-mark">"</div>
+        <p class="content-text">
+          Menurut <strong>Carl Rogers</strong>, setiap individu sebenarnya memiliki kebutuhan untuk diterima, dipahami, dan menjadi dirinya sendiri tanpa harus terus-menerus memakai "topeng" agar terlihat kuat di depan orang lain.
+        </p>
+        <p class="content-text">
+          Dalam pendekatan humanistiknya, Rogers percaya bahwa manusia sering menekan perasaan aslinya karena takut dianggap lemah, takut mengecewakan orang lain, atau takut tidak diterima lingkungan.
+        </p>
+        <p class="content-text">
+          Hal ini berkaitan dengan kondisi ketika seseorang merasa lelah secara emosional karena terus memendam perasaan dan berpura-pura baik-baik saja.
+        </p>
+        <p class="content-text highlight-text">
+          Padahal, ketika individu mampu jujur terhadap dirinya sendiri tentang rasa sedih, kecewa, takut, atau capek yang dirasakan, proses penerimaan diri dan pemulihan emosional dapat mulai terjadi.
+        </p>
+      </div>
+
+      <!-- QUIZ GAME -->
+      <div class="game-section" id="gameSection">
+        <h2 class="game-title">🪞 Kenali Dirimu</h2>
+        <p class="game-subtitle">Pilih perilaku yang paling sesuai dengan kamu</p>
+        
+        <div class="quiz-container" id="quizContainer">
+          <!-- Quiz content will be injected by JS -->
+        </div>
+
+        <div class="quiz-progress" id="quizProgress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">1 / 5</span>
+        </div>
+
+        <div class="quiz-result hidden" id="quizResult">
+          <div class="result-emoji" id="resultEmoji">🌟</div>
+          <h3 class="result-title" id="resultTitle">Keren Banget!</h3>
+          <p class="result-text" id="resultText">Kamu sudah selesai main!</p>
+        </div>
+      </div>
+
+      <button class="btn-next" id="btnToSlide3" onclick="nextSlide(3)">
+        <span>Lanjut</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ SLIDE 3: MOTIVATION ============ -->
+  <div class="slide" id="slide3">
+    <div class="slide-content motivation-slide">
+      <div class="moti-clouds">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+
+      <div class="moti-card">
+        <div class="moti-emoji-bounce">🤍</div>
+        <h1 class="moti-title">Kamu Hebat</h1>
+        <div class="moti-divider">
+          <span>✦</span><span>♡</span><span>✦</span>
+        </div>
+        <p class="moti-text">
+          Kamu boleh jadi kuat, tapi kamu juga <strong>manusia</strong>.
+        </p>
+        <p class="moti-text">
+          Capek, sedih, bingung, dan overthinking bukan tanda kalau kamu lemah.
+        </p>
+        <p class="moti-text emphasis">
+          Kadang yang paling butuh dipeluk bukan badanmu, tapi isi kepala dan hatimu sendiri 🤍
+        </p>
+        <div class="moti-decorations">
+          <span class="float-heart fh1">💜</span>
+          <span class="float-heart fh2">🌸</span>
+          <span class="float-heart fh3">✨</span>
+          <span class="float-heart fh4">💫</span>
+          <span class="float-heart fh5">🫂</span>
+        </div>
+      </div>
+
+      <button class="btn-next" onclick="nextSlide(4)">
+        <span>Selanjutnya</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ SLIDE 4: CLOSING ============ -->
+  <div class="slide" id="slide4">
+    <div class="slide-content closing-slide">
+      <div class="confetti-container" id="confetti"></div>
+
+      <div class="closing-card">
+        <div class="closing-emoji-float">
+          <span class="ce c1">🌟</span>
+          <span class="ce c2">💪</span>
+          <span class="ce c3">🌈</span>
+          <span class="ce c4">🤍</span>
+          <span class="ce c5">🦋</span>
+        </div>
+
+        <h1 class="closing-title">Terima Kasih Ya! 🥰</h1>
+        <div class="closing-divider"></div>
+        <p class="closing-text">
+          Terima kasih sudah membuka dan membaca kartu ini sampai selesai.
+        </p>
+        <p class="closing-text big">
+          Sekarang, jadilah <strong>lebih baik lagi</strong> — bukan untuk orang lain, tapi untuk <strong>dirimu sendiri</strong>.
+        </p>
+        <p class="closing-text small">
+          Kamu berhak merasa lelah. Kamu berhak menangis. Kamu berhak menjadi dirimu sendiri. 🌿
+        </p>
+
+        <div class="closing-stamp">
+          <div class="stamp-inner">
+            <span>Made with 🤍</span>
+            <span>Karnung</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-restart" onclick="restartFromSlide1()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+        <span>Ulangi</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
